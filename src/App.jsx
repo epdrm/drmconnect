@@ -12,6 +12,7 @@ import PerguntaClicada from "./pages/PerguntaClicada";
 import Inicial from "./pages/Inicial";
 import TermosDeUso from "./pages/TermosDeUso";
 import PaginaNoticias from "./pages/PaginaNoticias";
+import NotFound from "./pages/NotFound";
 
 export default function App(){
   const [user, setUser] = useState(null);
@@ -98,6 +99,7 @@ export default function App(){
             <PaginaNoticias />
           </PrivateRoute>
         }/>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

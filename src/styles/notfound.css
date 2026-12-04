@@ -1,0 +1,195 @@
+@import url("variaveis-css.css");
+
+.notfound-container {
+    min-height: 100vh;
+    min-width: 100vh;
+    background-color: var(--purple-950);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background glow effects matching hero-novo style */
+
+.notfound-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.notfound-icon {
+    color: var(--purple-500);
+    margin-bottom: 24px;
+    animation: iconPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px var(--purple-500));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 20px var(--purple-500));
+    }
+}
+
+.notfound-title {
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 16px 0;
+    font-family: 'poppins', 'ubuntu', sans-serif;
+    letter-spacing: -0.5px;
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    animation: textGradient 3s linear infinite;
+}
+
+@keyframes textGradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.notfound-message {
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 32px 0;
+    font-family: 'poppins', 'ubuntu', sans-serif;
+    font-weight: 400;
+}
+
+.notfound-btn {
+    position: relative;
+    height: 52px;
+    min-width: 220px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'poppins', 'ubuntu', sans-serif;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(138, 61, 197, 0.5);
+    transition: 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.notfound-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        var(--purple-700),
+        var(--purple-400),
+        var(--purple-700)
+    );
+    background-size: 200% 200%;
+    animation: borderMove 3s linear infinite;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.notfound-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 20px rgba(169, 78, 225, 0.7);
+}
+
+.notfound-btn:active {
+    transform: scale(0.98);
+}
+
+.notfound-btn:focus-visible {
+    outline: 2px solid var(--purple-400);
+    outline-offset: 3px;
+}
+
+@keyframes borderMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .notfound-container {
+        padding: 30px 16px;
+    }
+
+    .notfound-glow-1 {
+        width: 400px;
+        height: 400px;
+        bottom: -40%;
+    }
+
+    .notfound-glow-2 {
+        width: 500px;
+        height: 500px;
+        top: -40%;
+    }
+
+    .notfound-btn {
+        height: 48px;
+        min-width: 200px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .notfound-title {
+        font-size: 26px;
+    }
+
+    .notfound-message {
+        font-size: 14px;
+    }
+
+    .notfound-btn {
+        min-width: 180px;
+        height: 44px;
+        font-size: 15px;
+    }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .notfound-icon,
+    .notfound-title,
+    .notfound-glow-1,
+    .notfound-glow-2,
+    .notfound-btn::before {
+        animation: none;
+    }
+
+    .notfound-content {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .notfound-btn:hover {
+        transform: none;
+    }
+}
