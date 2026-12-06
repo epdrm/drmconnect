@@ -7,6 +7,7 @@
 }
 
 
+
 .estrela-label1,
 .estrela-label2,
 .estrela-label3,
@@ -16,9 +17,29 @@
   color: var(--purple-700);
   cursor: pointer;
   transition: color 0.2s ease, transform 0.1s ease;
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   margin: 0 clamp(2px, 1.5vw, 10px);
 }
+
+.estrela-label1 span,
+.estrela-label2 span,
+.estrela-label3 span,
+.estrela-label4 span,
+.estrela-label5 span {
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.estrelas legend {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
 
 .estrela-label1:hover {
   transform: scale(1.1);

@@ -82,7 +82,7 @@ export default function FeedbackInput(){
         </div>
         </div>
         <div className="cardFeedback">
-        <Inputs funcaoTitulo={setTitulo} estadoTitulo={titulo} funcaoDescricao={setDescricao} esatadoDescricao={descricao}/>
+        <Inputs  funcaoTitulo={setTitulo} estadoTitulo={titulo} funcaoDescricao={setDescricao} esatadoDescricao={descricao}/>
         <div className="experienciaUsuario">
             <Shield stroke="url(#grad)" fill="url(#grad)" size={60} />
         <h3>Seus feedbacks são importantes e nos ajudam <br /> a oferecer a melhor experiência para você e <br /> toda a comunidade.</h3>
