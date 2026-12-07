@@ -1,11 +1,12 @@
+
 .container-perfil {
-    --perigo: #F0707F; /* unica cor fora da paleta roxa: so para excluir */
+    --perigo: #F0707F;
     min-height: 100vh;
     background: var(--purple-950);
     color: white;
 }
 
-/* padding-top maior para a navbar não cobrir o conteúdo (ajuste se a navbar não for fixa) */
+/* ---------- conteúdo do perfil ---------- */
 .perfil-conteudo {
     display: flex;
     flex-direction: column;
@@ -22,14 +23,14 @@
     padding: 24px;
 }
 
-/* ---------- topo: foto, nome, serie e posts ---------- */
+/* ---------- topo: foto, nome, série e posts ---------- */
 .perfil-topo {
     display: flex;
     align-items: center;
     gap: 24px;
 }
 
-#imagem-do-perfil{
+#imagem-do-perfil {
     width: 120px;
     height: 120px;
     flex-shrink: 0;
@@ -38,7 +39,7 @@
     border: 3px solid var(--purple-400);
 }
 
-.avatar-vazio{
+.avatar-vazio {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,7 +48,7 @@
     font-weight: bold;
 }
 
-.perfil-info{
+.perfil-info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -56,19 +57,19 @@
     min-width: 0;
 }
 
-.perfil-nome{
+.perfil-nome {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
 }
 
-.perfil-nome > h3{
+.perfil-nome > h3 {
     font-size: 28px;
     overflow-wrap: anywhere;
 }
 
-.perfil-serie{
+.perfil-serie {
     background: var(--purple-800);
     color: var(--purple-300);
     padding: 4px 12px;
@@ -77,7 +78,7 @@
 }
 
 .perfil-botoes > button,
-.prin > button{
+.prin > button {
     background: var(--purple-600);
     color: white;
     border: none;
@@ -88,18 +89,18 @@
 }
 
 .perfil-botoes > button:hover,
-.prin > button:hover{
+.prin > button:hover {
     background: var(--purple-500);
 }
 
-.perfil-botoes{
+.perfil-botoes {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
 }
 
-/* Sair: botão secundário (só borda), para n competir com o Editar */
-.perfil-botoes > .perfil-sair{
+/* ---------- botão sair ---------- */
+.perfil-botoes > .perfil-sair {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -108,37 +109,37 @@
     color: var(--purple-300);
 }
 
-.perfil-botoes > .perfil-sair:hover{
+.perfil-botoes > .perfil-sair:hover {
     background: var(--purple-900);
     color: white;
 }
 
-.perfil-stats{
+.perfil-stats {
     display: flex;
     gap: 24px;
     padding-left: 24px;
     border-left: 1px solid var(--purple-800);
 }
 
-.perfil-posts{
+.perfil-posts {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.perfil-posts > strong{
+.perfil-posts > strong {
     font-size: 28px;
     color: var(--purple-400);
 }
 
-.perfil-posts > span{
+.perfil-posts > span {
     font-size: 12px;
     letter-spacing: 1px;
     color: var(--purple-300);
 }
 
 /* ---------- sobre mim ---------- */
-.perfil-sobre > h2{
+.perfil-sobre > h2 {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -147,31 +148,31 @@
     margin-bottom: 12px;
 }
 
-.perfil-sobre > p{
+.perfil-sobre > p {
     font-size: 15px;
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
-/* ---------- duas colunas: sobre mim + atividade ---------- */
-.perfil-colunas{
+/* ---------- duas colunas ---------- */
+.perfil-colunas {
     display: grid;
     grid-template-columns: 300px 1fr;
     gap: 28px;
     align-items: start;
 }
 
-.perfil-sobre{
+.perfil-sobre {
     position: sticky;
     top: 16px;
 }
 
-.perfil-atividade{
+.perfil-atividade {
     min-width: 0;
 }
 
-.perfil-atividade > h2{
+.perfil-atividade > h2 {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -179,7 +180,7 @@
     color: var(--purple-300);
 }
 
-.contador-aba{
+.contador-aba {
     background: var(--purple-800);
     color: var(--purple-100);
     border-radius: 999px;
@@ -187,46 +188,46 @@
     font-size: 12px;
 }
 
-/* cada post: linha sem fundo (como o feed da Home); o slot anima o sumiço ao excluir */
-.ativ-slot{
+/* ---------- publicações ---------- */
+.ativ-slot {
     display: grid;
     grid-template-rows: 1fr;
     transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
 }
 
-.ativ-slot.saindo{
+.ativ-slot.saindo {
     grid-template-rows: 0fr;
     opacity: 0;
 }
 
-.ativ-dentro{
+.ativ-dentro {
     min-height: 0;
     overflow: hidden;
 }
 
-.ativ-post{
+.ativ-post {
     padding: 20px 4px 16px 14px;
     border-bottom: 1px solid var(--purple-800);
     border-left: 3px solid transparent;
     transition: border-color 0.2s;
 }
 
-.ativ-slot.confirmando .ativ-post{
+.ativ-slot.confirmando .ativ-post {
     border-left-color: var(--perigo);
 }
 
-.ativ-corpo{
+.ativ-corpo {
     display: flex;
     justify-content: space-between;
     gap: 16px;
 }
 
-.ativ-data{
+.ativ-data {
     font-size: 13px;
     color: var(--purple-300);
 }
 
-.ativ-corpo p{
+.ativ-corpo p {
     margin-top: 4px;
     max-width: 62ch;
     white-space: pre-wrap;
@@ -237,7 +238,7 @@
     overflow: hidden;
 }
 
-.ativ-thumb{
+.ativ-thumb {
     width: 96px;
     height: 72px;
     flex-shrink: 0;
@@ -246,7 +247,7 @@
     border: 1px solid var(--purple-800);
 }
 
-.ativ-rodape{
+.ativ-rodape {
     display: flex;
     align-items: center;
     gap: 18px;
@@ -255,7 +256,7 @@
     margin-top: 12px;
 }
 
-.ativ-meta{
+.ativ-meta {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -263,7 +264,7 @@
     color: var(--purple-300);
 }
 
-.ativ-acoes{
+.ativ-acoes {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -271,7 +272,7 @@
     font-size: 14px;
 }
 
-.ativ-btn{
+.ativ-btn {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -286,40 +287,41 @@
     transition: 0.2s;
 }
 
-.ativ-btn:hover{
+.ativ-btn:hover {
     color: white;
     background: var(--purple-900);
 }
 
-.ativ-btn.ativ-excluir:hover{
+.ativ-btn.ativ-excluir:hover {
     color: var(--perigo);
 }
 
-.ativ-btn.ativ-confirmar{
+.ativ-btn.ativ-confirmar {
     background: var(--perigo);
     color: var(--purple-950);
     font-weight: bold;
 }
 
-.ativ-btn.ativ-confirmar:hover{
+.ativ-btn.ativ-confirmar:hover {
     opacity: 0.85;
 }
 
-.ativ-vazia{
+/* ---------- atividade vazia ---------- */
+.ativ-vazia {
     text-align: center;
     padding: 56px 16px;
 }
 
-.ativ-vazia > h3{
+.ativ-vazia > h3 {
     font-size: 18px;
 }
 
-.ativ-vazia > p{
+.ativ-vazia > p {
     margin: 6px 0 18px;
     color: var(--purple-300);
 }
 
-.ativ-vazia > button{
+.ativ-vazia > button {
     background: var(--purple-600);
     color: white;
     border: none;
@@ -329,22 +331,22 @@
     transition: 0.2s;
 }
 
-.ativ-vazia > button:hover{
+.ativ-vazia > button:hover {
     background: var(--purple-500);
 }
 
 /* ---------- modal de edição ---------- */
-.edicao-de-perfil{
+.edicao-de-perfil {
     position: fixed;
     inset: 0;
     z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 16px;
 }
 
-/* fundo escurecido: cor sólida + opacity, sem rgba */
-.edicao-de-perfil::before{
+.edicao-de-perfil::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -352,123 +354,135 @@
     opacity: 0.8;
 }
 
-.prin{
+.prin {
     position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
     text-align: center;
     background-color: var(--purple-900);
     border: 1px solid var(--purple-800);
-    border-radius: 30px;
-    padding: 40px;
-    margin: 10px;
-    max-width: 100%;
-    max-height: 100vh;
-    overflow-y: auto;
+    border-radius: 18px;
+    padding: 26px;
+    margin: 0;
     animation: op 0.2s ease-in;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-.prin > label{
+.prin::-webkit-scrollbar {
+    display: none;
+}
+
+.prin > label {
     color: var(--purple-300);
 }
 
 .prin > input,
 .prin > select,
-.prin > textarea{
-    margin: 12px 0;
-    padding: 15px;
+.prin > textarea {
+    margin: 7px 0;
+    padding: 10px;
     border: 1px solid var(--purple-800);
-    border-radius: 10px;
-    width: 350px;
-    max-width: 100%;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
     color: white;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     background-color: var(--purple-950);
     transition: 0.2s;
 }
-
-.prin > textarea{
-    height: 120px;
+.prin > textarea {
+    height: 85px;
     resize: none;
 }
 
 .prin > input:hover,
 .prin > select:hover,
-.prin > textarea:hover{
+.prin > textarea:hover {
     border-color: var(--purple-700);
 }
 
 .prin > input:focus,
 .prin > select:focus,
-.prin > textarea:focus{
+.prin > textarea:focus {
     outline: 0;
     border-color: var(--purple-400);
 }
 
-.contador{
+.prin > button {
+    padding: 9px 14px;
+}
+
+.contador {
     display: block;
     text-align: right;
     font-size: 12px;
     color: var(--purple-300);
 }
 
-@keyframes op{
-    0%{
+/* ---------- animação ---------- */
+@keyframes op {
+    0% {
         transform: scale(0.9);
         opacity: 0;
     }
-    100%{
+
+    100% {
         opacity: 1;
     }
 }
 
-@media (prefers-reduced-motion: reduce){
-    .prin{
+/* ---------- acessibilidade: movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .prin {
         animation: none;
     }
 
-    .ativ-slot, .ativ-post{
+    .ativ-slot,
+    .ativ-post {
         transition: none;
     }
 }
 
 /* ---------- mobile ---------- */
-@media (max-width: 600px){
-    .perfil-topo{
+@media (max-width: 600px) {
+    .perfil-topo {
         flex-direction: column;
         text-align: center;
     }
 
-    .perfil-info{
+    .perfil-info {
         align-items: center;
     }
 
-    .perfil-nome{
+    .perfil-nome {
         justify-content: center;
     }
 
-    .perfil-botoes{
+    .perfil-botoes {
         justify-content: center;
     }
 
-    .perfil-stats{
+    .perfil-stats {
         padding-left: 0;
         border-left: none;
     }
 
-    .perfil-colunas{
+    .perfil-colunas {
         grid-template-columns: 1fr;
     }
 
-    .perfil-sobre{
+    .perfil-sobre {
         position: static;
     }
 
-    .ativ-thumb{
+    .ativ-thumb {
         width: 72px;
         height: 56px;
-    }
-
-    .prin{
-        padding: 24px;
     }
 }
