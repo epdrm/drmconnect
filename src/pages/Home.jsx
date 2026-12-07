@@ -79,57 +79,65 @@ export default function Home() {
     const res = supabase.auth.signOut()
   }
 
-  async function criarPost() {
-    if (!descricao.trim()) {
-      alert("escreva algo")
+  
+async function criarPost() {
+  if (!descricao.trim()) {
+    alert("escreva algo")
+    return
+  }
+
+  try {
+    let imgUrlLocal = await envImagensStorage("imagens-posts", img)
+
+    const {
+      data: { user },
+      error
+    } = await supabase.auth.getUser()
+
+    if (!user || error) {
+      alert("usuário não logado!!")
       return
     }
 
-    try {
-      let imgUrlLocal = await envImagensStorage("imagens-posts", img)
+    const usuarioNome =
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.user_metadata?.display_name ||
+      "???"
 
-      const {
-        data: { user },
-        error
-      } = await supabase.auth.getUser()
+    const avatar = user.user_metadata?.avatar_url || null
 
-      if (!user || error) {
-        alert("usuário não logado!!")
-        return
-      }
+    const res = await supabase
+      .from("posts")
+      .insert({
+        user: usuarioNome,
+        description: descricao,
+        imagens: imgUrlLocal,
+        id_user: user.id,
+        avatar
+      })
+      .select()
 
-      const usuarioNome =
-        user.user_metadata?.full_name ||
-        user.user_metadata?.name ||
-        user.user_metadata?.display_name ||
-        "???"
-
-      const avatar = user.user_metadata?.avatar_url || null
-
-      const res = await supabase
-        .from("posts")
-        .insert({
-          user: usuarioNome,
-          description: descricao,
-          imagens: imgUrlLocal,
-          id_user: user.id,
-          avatar
-        })
-        .select()
-
-      if (!res.error && res.data) {
-        setPosts((postAnteriores) => [
-          res.data[0],
-          ...postAnteriores
-        ])
-
-        setImg(null)
-        setDescricao("")
-      }
-    } catch (error) {
-      console.error(error)
+    if (res.error) {
+      throw res.error
     }
+
+    if (res.data) {
+      setPosts((postAnteriores) => [
+        res.data[0],
+        ...postAnteriores
+      ])
+
+      setImg(null)
+      setDescricao("")
+      document.getElementById("input-file").value = ""
+    }
+  } catch (error) {
+    console.error(error)
+    alert(error.message || "Não foi possível criar a publicação.")
   }
+}
+ 
 
   const verMais = () => {
     if (!carregamento && temMais) {
