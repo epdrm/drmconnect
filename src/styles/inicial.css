@@ -299,11 +299,81 @@
     margin: 70px 0 70px 0;
 }
 
-.subHeader h2{
+.faixas {
+    width: 100%;
+    overflow: hidden;
+    padding: 60px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+.faixas .linha,
+.faixas .linha-inversa {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: max-content;
+    position: relative;
+    animation: moverFaixas 25s linear infinite;
+}
+
+.faixas .grupo {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex-shrink: 0;
+    position: static;
+
+    gap: 250px;
+    padding-right: 250px;
+    white-space: nowrap;
+}
+
+.faixas .grupo span {
+    position: static;
+    display: block;
+    font-size: 55px;
     font-weight: 500;
-    font-size: 45px;
-    word-spacing: 200px;
+    line-height: 1.2;
     color: var(--purple-500);
+}
+
+.faixas .linha-inversa {
+    animation-direction: reverse;
+}
+
+@keyframes moverFaixas {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faixas .linha,
+    .faixas .linha-inversa {
+        animation: none;
+        transform: none;
+        width: 100%;
+    }
+
+    .faixas .grupo[aria-hidden="true"] {
+        display: none;
+    }
+
+    .faixas .grupo {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px 60px;
+        padding-right: 0;
+    }
 }
 
 

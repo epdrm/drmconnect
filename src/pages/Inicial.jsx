@@ -77,33 +77,33 @@ export default function  Inicial(){
                 </div>
             </header>
             <div className="subHeader">
-                <marquee direction="left" behavior="alternate" scrollamount="5">
-                    <h2>
-                        Aprendizado  Inovação  Capacidade  Evolução
-                        Aprendizado  Inovação  Capacidade  Evolução
-                        Aprendizado  Inovação  Capacidade  Evolução
-                        Aprendizado  Inovação  Capacidade  Evolução
-                        Aprendizado  Inovação  Capacidade  Evolução
-                    </h2>
-                </marquee>
-                <marquee direction="right" behavior="alternate" scrollamount="5">
-                    <h2>
-                        Desenvolvimento Tecnologia Educação Ensino
-                        Desenvolvimento Tecnologia Educação Ensino
-                        Desenvolvimento Tecnologia Educação Ensino
-                        Desenvolvimento Tecnologia Educação Ensino
-                        Desenvolvimento Tecnologia Educação Ensino
-                    </h2>
-                </marquee>
-                <marquee direction="left" behavior="alternate" scrollamount="5">
-                    <h2>
-                        Criatividade Potencial Conectar Capacitar
-                        Criatividade Potencial Conectar Capacitar
-                        Criatividade Potencial Conectar Capacitar
-                        Criatividade Potencial Conectar Capacitar
-                        Criatividade Potencial Conectar Capacitar
-                    </h2>
-                </marquee>        
+                <section class="faixas">
+
+                    <div className="linha">
+                        <div class="grupo">
+                            <span>Aprendizado</span>
+                            <span>Inovação</span>
+                            <span>Capacidade</span>
+                            <span>Evolução</span>
+                        </div>
+                    </div>
+                    <div class="linha-inversa">
+                        <div class="grupo">
+                            <span>Desenvolvimento</span>
+                            <span>Tecnologia</span>
+                            <span>Educação</span>
+                            <span>Ensino</span>
+                        </div>
+                    </div>
+                    <div class="linha">
+                        <div class="grupo">
+                            <span>Criatividade</span>
+                            <span>Potencial</span>
+                            <span>Conectar</span>
+                            <span>Capacitar</span>
+                        </div>
+                    </div>
+                </section>
             </div>
             <SectionPerguntar />
             <SectionResponder />
