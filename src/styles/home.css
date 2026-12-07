@@ -535,3 +535,97 @@
         padding: 8px 12px;
     }
 }
+
+
+/* ===== PRÉVIA DA IMAGEM SELECIONADA ===== */
+
+.preview-imagem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 10px;
+  background: var(--purple-950);
+  border: 1px solid var(--purple-800);
+  border-radius: 6px;
+  transition: border 0.2s ease;
+}
+
+.preview-imagem:hover {
+  border-color: var(--purple-600);
+}
+
+.preview-thumb {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid var(--purple-800);
+}
+
+.preview-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.preview-nome {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--purple-100);
+}
+
+.preview-tamanho {
+  font-size: 11px;
+  color: var(--purple-300);
+}
+
+.preview-remover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #f0707f;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.preview-remover:hover {
+  background: rgba(240, 112, 127, 0.15);
+}
+
+.preview-remover:focus-visible {
+  outline: 2px solid var(--purple-400);
+  outline-offset: 2px;
+}
+
+/* Responsividade da prévia */
+@media (max-width: 480px) {
+  .preview-imagem {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .preview-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .preview-nome {
+    max-width: 150px;
+    font-size: 12px;
+  }
+}

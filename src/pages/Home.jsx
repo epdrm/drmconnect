@@ -8,9 +8,8 @@ import "./../styles/home.css"
 import { buscarImagem } from "../services/sercheAvatar"
 import PostComunidade from "../components/PostComunidade"
 import AcoesPost from "../components/AcoesPost"
-import Sidebar from "../layout/Sidebar"
 import Navbar from "../layout/Navbar"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, X } from "lucide-react"
 import Noticias from "../layout/Noticias"
 import useMediaQuery, { TELA_SEM_COLUNA_NOTICIAS } from "../components/hooks/useMediaQuery"
 
@@ -18,8 +17,11 @@ export default function Home() {
   const [posts, setPosts] = useState([])
   const [descricao, setDescricao] = useState("")
   const [img, setImg] = useState(null)
+  const [previewImg, setPreviewImg] = useState(null)
   const [fotoDoPerfil, setFotoDoPerfil] = useState("")
+
   const textareaRef = useRef(null)
+  const inputImagemRef = useRef(null)
 
   const [pagina, setPagina] = useState(0)
   const [carregamento, setCarregamento] = useState(false)
@@ -36,6 +38,23 @@ export default function Home() {
   const irPara = useNavigate()
   const telaPequena = useMediaQuery(TELA_SEM_COLUNA_NOTICIAS)
 
+  // cria uma URL temporária para mostrar a imagem selecionada
+  useEffect(() => {
+    if (!img) {
+      setPreviewImg(null)
+      return
+    }
+
+    const url = URL.createObjectURL(img)
+
+    setPreviewImg(url)
+
+    return () => {
+      URL.revokeObjectURL(url)
+    }
+  }, [img])
+
+  // busca as publicações
   async function buscarPosts(estaPagina) {
     setCarregamento(true)
 
@@ -75,69 +94,82 @@ export default function Home() {
     setCarregamento(false)
   }
 
-  async function desFazerLogin() {
-    const res = supabase.auth.signOut()
+  // seleciona uma imagem para a publicação
+  function selecionarImagem(e) {
+    const arquivo = e.target.files?.[0] || null
+    setImg(arquivo)
   }
 
-  
-async function criarPost() {
-  if (!descricao.trim()) {
-    alert("escreva algo")
-    return
+  // remove a imagem selecionada
+  function removerImagem() {
+    setImg(null)
+
+    if (inputImagemRef.current) {
+      inputImagemRef.current.value = ""
+    }
   }
 
-  try {
-    let imgUrlLocal = await envImagensStorage("imagens-posts", img)
-
-    const {
-      data: { user },
-      error
-    } = await supabase.auth.getUser()
-
-    if (!user || error) {
-      alert("usuário não logado!!")
+  // cria uma publicação
+  async function criarPost() {
+    if (!descricao.trim()) {
+      alert("escreva algo")
       return
     }
 
-    const usuarioNome =
-      user.user_metadata?.full_name ||
-      user.user_metadata?.name ||
-      user.user_metadata?.display_name ||
-      "???"
+    try {
+      const imgUrlLocal = await envImagensStorage("imagens-posts", img)
 
-    const avatar = user.user_metadata?.avatar_url || null
+      const {
+        data: { user },
+        error
+      } = await supabase.auth.getUser()
 
-    const res = await supabase
-      .from("posts")
-      .insert({
-        user: usuarioNome,
-        description: descricao,
-        imagens: imgUrlLocal,
-        id_user: user.id,
-        avatar
-      })
-      .select()
+      if (!user || error) {
+        alert("usuário não logado!!")
+        return
+      }
 
-    if (res.error) {
-      throw res.error
+      const usuarioNome =
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name ||
+        user.user_metadata?.display_name ||
+        "???"
+
+      const avatar = user.user_metadata?.avatar_url || null
+
+      const res = await supabase
+        .from("posts")
+        .insert({
+          user: usuarioNome,
+          description: descricao,
+          imagens: imgUrlLocal,
+          id_user: user.id,
+          avatar
+        })
+        .select()
+
+      if (res.error) {
+        throw res.error
+      }
+
+      if (res.data) {
+        setPosts((postAnteriores) => [
+          res.data[0],
+          ...postAnteriores
+        ])
+
+        setImg(null)
+        setDescricao("")
+
+        if (inputImagemRef.current) {
+          inputImagemRef.current.value = ""
+        }
+      }
+    } catch (error) {
+      console.error(error)
+      alert(error.message || "Não foi possível criar a publicação.")
     }
-
-    if (res.data) {
-      setPosts((postAnteriores) => [
-        res.data[0],
-        ...postAnteriores
-      ])
-
-      setImg(null)
-      setDescricao("")
-      document.getElementById("input-file").value = ""
-    }
-  } catch (error) {
-    console.error(error)
-    alert(error.message || "Não foi possível criar a publicação.")
   }
-}
- 
 
   const verMais = () => {
     if (!carregamento && temMais) {
@@ -145,6 +177,7 @@ async function criarPost() {
     }
   }
 
+  // envia uma denúncia
   async function report() {
     if (motivoReport.trim() === "") {
       alert("digite o motivo!")
@@ -188,10 +221,11 @@ async function criarPost() {
     setModalReport(false)
   }
 
+  // controla o teclado dentro do modal de denúncia
   useEffect(() => {
     if (!modalReport) return
 
-   botaoAnteriorRef.current = document.activeElement
+    botaoAnteriorRef.current = document.activeElement
 
     const modal = modalReportRef.current
 
@@ -241,6 +275,7 @@ async function criarPost() {
     }
   }, [modalReport])
 
+  // controla a rolagem quando o modal está aberto
   useEffect(() => {
     if (modalReport) {
       const scrollBarWidth =
@@ -256,6 +291,7 @@ async function criarPost() {
     }
   }, [modalReport])
 
+  // carrega os posts e a foto do perfil
   useEffect(() => {
     buscarPosts(pagina)
 
@@ -272,6 +308,7 @@ async function criarPost() {
     carregarUrlAvatar()
   }, [pagina])
 
+  // aumenta a altura da caixa de texto conforme a descrição
   useEffect(() => {
     const textarea = textareaRef.current
 
@@ -300,11 +337,43 @@ async function criarPost() {
               />
             </div>
 
+            {/* prévia da imagem selecionada */}
+            {previewImg && img && (
+              <div className="preview-imagem">
+                <img
+                  src={previewImg}
+                  alt={`Prévia de ${img.name}`}
+                  className="preview-thumb"
+                />
+
+                <div className="preview-info">
+                  <span className="preview-nome" title={img.name}>
+                    {img.name}
+                  </span>
+
+                  <span className="preview-tamanho">
+                    {(img.size / (1024 * 1024)).toFixed(2)} MB
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className="preview-remover"
+                  onClick={removerImagem}
+                  aria-label="Remover imagem selecionada"
+                  title="Remover imagem"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            )}
+
             <div className="form-envio">
               <input
+                ref={inputImagemRef}
                 type="file"
                 accept="image/png,image/jpeg"
-                onChange={(e) => setImg(e.target.files[0])}
+                onChange={selecionarImagem}
                 id="input-file"
                 style={{ display: "none" }}
               />
@@ -321,7 +390,9 @@ async function criarPost() {
                 />
               </label>
 
-              <button onClick={criarPost}>postar</button>
+              <button type="button" onClick={criarPost}>
+                postar
+              </button>
             </div>
           </div>
 
